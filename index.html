@@ -69,8 +69,7 @@
 
   /* ---------- 背景光斑 ---------- */
   .bg-wrap{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;overflow:clip}
-  /* 渐变本身已柔和渐隐，去掉大尺寸滤镜；独立合成层避免与首屏文字动画抢栅格化 */
-  .blob{position:absolute;border-radius:50%;opacity:.55;will-change:transform}
+  .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55}
   .blob.b1{width:640px;height:640px;left:-180px;top:-220px;background:radial-gradient(circle at 30% 30%,#7EC8FF,rgba(126,200,255,0));animation:drift1 26s ease-in-out infinite}
   .blob.b2{width:560px;height:560px;right:-160px;top:80px;background:radial-gradient(circle at 60% 40%,#B8A6FF,rgba(184,166,255,0));animation:drift2 32s ease-in-out infinite}
   .blob.b3{width:520px;height:520px;left:30%;bottom:-260px;background:radial-gradient(circle at 50% 50%,#9BE8D8,rgba(155,232,216,0));animation:drift3 38s ease-in-out infinite}
@@ -159,8 +158,9 @@
   .reveal.zoom.in{transform:none}
 
   @keyframes heroIn{
-    from{opacity:0;transform:translate3d(0,18px,0)}
-    to{opacity:1;transform:translate3d(0,0,0)}
+    from{opacity:0;transform:translateY(18px);filter:blur(12px)}
+    60%{opacity:1}
+    to{opacity:1;transform:none;filter:blur(0)}
   }
   .hero-overline{
     font-size:13px;letter-spacing:.14em;color:var(--ink-soft);font-weight:500;
@@ -912,11 +912,8 @@
     var typeIO = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
         if (!e.isIntersecting) return;
-        var el = e.target;
-        typeIO.unobserve(el);
-        /* 首屏文字等 hero 渐显先起跑，避免两者抢同一帧 */
-        if (el.closest('.hero')) setTimeout(function(){ typeIn(el); }, 160);
-        else typeIn(el);
+        typeIn(e.target);
+        typeIO.unobserve(e.target);
       });
     }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
     typedEls.forEach(function(el){ typeIO.observe(el); });
