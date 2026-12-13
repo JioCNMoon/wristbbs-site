@@ -87,12 +87,12 @@ footer a:hover{color:var(--acc2)}
 
   <section id="features">
     <h2>它能做什么</h2>
-    <p class="lead">以下能力依据应用声明与产品定位整理，具体以实际版本为准。</p>
+    <p class="lead">以当前 v28 版本为准。</p>
     <div class="grid">
-      <div class="card"><div class="ico">⌚</div><h3>连接穿戴设备</h3><p>通过蓝牙 BLE 与小米穿戴设备建立连接，申请附近设备与定位扫描权限完成发现与配对。</p></div>
-      <div class="card"><div class="ico">⚡</div><h3>安装快应用（JS）</h3><p>面向腕上设备的快应用安装与管理，让 JS 应用跑在手表/手环上。</p></div>
-      <div class="card"><div class="ico">📶</div><h3>蓝牙权限完备</h3><p>适配新旧 Android 蓝牙权限模型（BLUETOOTH_CONNECT / SCAN 与旧版 BLUETOOTH / ADMIN）。</p></div>
-      <div class="card"><div class="ico">🔔</div><h3>通知与联网</h3><p>支持通知、网络访问与媒体读取权限，为设备侧的消息与数据同步留出空间。</p></div>
+      <div class="card"><div class="ico">⌚</div><h3>连接小米穿戴设备</h3><p>通过蓝牙发现与配对手环/手表，把腕上设备接入应用。</p></div>
+      <div class="card"><div class="ico">⚡</div><h3>资源下载 → 装进手环</h3><p>浏览资源详情、下载资源，再一键安装到手环；安装按钮紧跟价格，不用翻到页面底部。</p></div>
+      <div class="card"><div class="ico">💬</div><h3>社区与评论</h3><p>帖子、会话、搜索、通知与个人主页；资源详情页支持评分、评论与回复。</p></div>
+      <div class="card"><div class="ico">🔔</div><h3>快应用（JS）</h3><p>围绕腕上快应用的资源、安装与管理，适配 Android 7.0 及以上系统。</p></div>
     </div>
   </section>
 
@@ -103,7 +103,7 @@ footer a:hover{color:var(--acc2)}
       <li><b>下载安装包</b>：点击上方下载按钮，获取最新版本的 APK 文件。</li>
       <li><b>允许未知来源</b>：Android 会拦截浏览器/文件管理器安装，按提示为该来源开启"安装未知应用"。</li>
       <li><b>授予权限</b>：首次启动请允许「附近的设备」与定位（蓝牙扫描需要），否则搜不到穿戴设备。</li>
-      <li><b>配对并开玩</b>：打开蓝牙，在应用内连接你的小米穿戴设备，即可安装快应用（JS）。</li>
+      <li><b>配对并开玩</b>：打开蓝牙，在应用内连接你的小米穿戴设备，即可下载资源并安装到手环。</li>
     </ol>
     <div class="note"><b>关于校验：</b>每次发布都会附带 <code>SHA256SUMS</code>。下载后可运行 <code>sha256sum 文件名.apk</code> 与其中的值比对，确认安装包完整未被篡改。</div>
   </section>
@@ -112,10 +112,10 @@ footer a:hover{color:var(--acc2)}
     <h2>校验与更新</h2>
     <p class="lead">官网会自动读取最新版本，发布新 APK 后无需改动页面。</p>
     <pre># Linux / macOS
-sha256sum WristBBS-2.7.2.apk
+sha256sum <span class="fn">WristBBS-2.7.2-v28.apk</span>
 
 # Windows PowerShell
-Get-FileHash WristBBS-2.7.2.apk -Algorithm SHA256</pre>
+Get-FileHash <span class="fn">WristBBS-2.7.2-v28.apk</span> -Algorithm SHA256</pre>
     <div class="note"><b>源码说明：</b>本站只分发编译后的安装包，不公开源代码。版本历史与更新说明见 GitHub 发布记录。</div>
   </section>
 
@@ -139,6 +139,7 @@ Get-FileHash WristBBS-2.7.2.apk -Algorithm SHA256</pre>
       var apk=(d.assets||[]).filter(function(a){return /\.apk$/i.test(a.name)})[0];
       var sums=(d.assets||[]).filter(function(a){return /sha256sums/i.test(a.name)})[0];
       if(apk){
+        document.querySelectorAll('.fn').forEach(function(e){e.textContent=apk.name});
         btn.href=apk.browser_download_url;
         btn.textContent='下载 APK · v'+v;
         btn.setAttribute('download','');
