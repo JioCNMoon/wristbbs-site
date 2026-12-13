@@ -69,7 +69,8 @@
 
   /* ---------- 背景光斑 ---------- */
   .bg-wrap{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;overflow:clip}
-  .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55}
+  /* 渐变本身已柔和渐隐，去掉大尺寸滤镜；独立合成层避免与首屏文字动画抢栅格化 */
+  .blob{position:absolute;border-radius:50%;opacity:.55;will-change:transform}
   .blob.b1{width:640px;height:640px;left:-180px;top:-220px;background:radial-gradient(circle at 30% 30%,#7EC8FF,rgba(126,200,255,0));animation:drift1 26s ease-in-out infinite}
   .blob.b2{width:560px;height:560px;right:-160px;top:80px;background:radial-gradient(circle at 60% 40%,#B8A6FF,rgba(184,166,255,0));animation:drift2 32s ease-in-out infinite}
   .blob.b3{width:520px;height:520px;left:30%;bottom:-260px;background:radial-gradient(circle at 50% 50%,#9BE8D8,rgba(155,232,216,0));animation:drift3 38s ease-in-out infinite}
@@ -158,16 +159,15 @@
   .reveal.zoom.in{transform:none}
 
   @keyframes heroIn{
-    from{opacity:0;transform:translateY(18px);filter:blur(12px)}
-    60%{opacity:1}
-    to{opacity:1;transform:none;filter:blur(0)}
+    from{opacity:0;transform:translate3d(0,18px,0)}
+    to{opacity:1;transform:translate3d(0,0,0)}
   }
   .hero-overline{
     font-size:13px;letter-spacing:.14em;color:var(--ink-soft);font-weight:500;
     margin:0 0 20px;line-height:1.7;
   }
   [data-type]{visibility:hidden}
-  [data-type].t-ready{visibility:visible}
+  [data-type].t-ready{visibility:visible;contain:paint}
   .hero .eyebrow{animation:heroIn .95s cubic-bezier(.2,.8,.2,1) both .05s}
   .hero h1{animation:heroIn 1.1s cubic-bezier(.2,.8,.2,1) both .18s}
   .hero .lead{animation:heroIn 1s cubic-bezier(.2,.8,.2,1) both .36s}
@@ -848,10 +848,12 @@
   /* ---- 打字机：逐字出现，无光标 ---- */
   var typedEls = [].slice.call(document.querySelectorAll('[data-type]'));
   (function prepType(){
-    typedEls.forEach(function(el){
+    /* 先一次性读完全部高度，再统一写入，避免读写交替触发强制重排 */
+    var heights = typedEls.map(function(el){ return Math.ceil(el.getBoundingClientRect().height); });
+    typedEls.forEach(function(el, idx){
       var txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
       el.setAttribute('data-txt', txt);
-      el.style.minHeight = Math.ceil(el.getBoundingClientRect().height) + 'px';
+      el.style.minHeight = heights[idx] + 'px';
       el.textContent = '';
       el.classList.add('t-ready');
     });
@@ -864,16 +866,17 @@
     if (el.classList.contains('t-done')) return;
     el.classList.add('t-done');
     if (reduce) { el.textContent = txt; return; }
-    var i = 0, t0 = 0;
+    var i = 0;
     var per = n <= 12 ? 78 : (n <= 22 ? 26 : 38);
-    var dur = Math.min(2200, n * per);
-    function step(now){
-      if (!t0) t0 = now;
-      var k = Math.min(n, Math.floor((now - t0) / (dur / n)) + 1);
-      if (k !== i){ i = k; el.textContent = txt.slice(0, i); }
-      if (i < n) requestAnimationFrame(step);
+    var stepMs = Math.min(per, 2200 / n);
+    var start = performance.now();
+    /* 每个字符调度一次，而不是每帧都跑回调；用时间戳校准，掉帧也不会拖长动画 */
+    function tick(){
+      var k = Math.min(n, Math.floor((performance.now() - start) / stepMs) + 1);
+      if (k > i){ i = k; el.textContent = txt.slice(0, i); }
+      if (i < n) setTimeout(tick, Math.max(0, start + i * stepMs - performance.now()));
     }
-    requestAnimationFrame(step);
+    tick();
   }
 
   /* ---- 进入视口渐显（按同组顺序错开） ---- */
@@ -898,7 +901,6 @@
       if (!e.isIntersecting) return;
       var el = e.target;
       el.classList.add('in');
-      if (el.hasAttribute('data-type')) setTimeout(function(){ typeIn(el); }, 90);
       if (el.classList.contains('stat')) {
         var num = el.querySelector('[data-count]');
         if (num) countUp(num);
@@ -906,15 +908,15 @@
       io.unobserve(el);
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  var over = document.querySelector('.hero-overline');
-  if (over && reduce) typeIn(over);
-
   if (!reduce && 'IntersectionObserver' in window) {
     var typeIO = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
         if (!e.isIntersecting) return;
-        typeIn(e.target);
-        typeIO.unobserve(e.target);
+        var el = e.target;
+        typeIO.unobserve(el);
+        /* 首屏文字等 hero 渐显先起跑，避免两者抢同一帧 */
+        if (el.closest('.hero')) setTimeout(function(){ typeIn(el); }, 160);
+        else typeIn(el);
       });
     }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
     typedEls.forEach(function(el){ typeIO.observe(el); });
