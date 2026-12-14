@@ -9,7 +9,7 @@
 <!--
   GitHub Pages 用法：
   1. 把 index.html 和 APK 放在同一目录（或 /docs）。
-  2. 下载链接默认 ./WristBBS-2.7.2-v28.apk，文件名不同就改 href。
+  2. 下载按钮指向 GitHub Releases 的 APK 附件，发新版时同步改 href。
   3. 截图已内联在文件里，不需要额外上传图片。
 -->
 <style>
@@ -422,6 +422,7 @@
   .log-item .ver{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
   .log-item .ver b{font-size:15px;font-weight:700}
   .log-item .ver span{font-size:11.5px;color:var(--ink-faint)}
+  .log-item .log-note{margin:10px 0 0;font-size:13px;font-weight:650;color:var(--ink)}
   .log-item ul{margin:9px 0 0;padding-left:18px;color:var(--ink-soft);font-size:13.5px;line-height:1.85}
   .log-item li::marker{color:var(--accent)}
   .pill{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:rgba(33,150,243,.11);color:var(--accent-deep);border:1px solid rgba(33,150,243,.18)}
@@ -523,7 +524,7 @@
   <!-- Hero -->
   <section class="wrap hero">
     <p class="hero-overline" data-type>小米手环的表盘、快应用与一键安装</p>
-    <span class="eyebrow"><span class="dot"></span> v2.7.2 · 已发布</span>
+    <span class="eyebrow"><span class="dot"></span> v2.7.12 · 强制更新</span>
     <h1>手环上的<br><span class="grad">表盘与快应用</span><br>一处逛完</h1>
     <p class="lead">
       WristBBS 是社区驱动的手环资源平台：发现热门表盘与快应用，用 W 币支持创作者，
@@ -538,8 +539,8 @@
     </div>
     <div class="meta">
       <span>支持 <b>Android 7.0+</b></span>
-      <span>适配 <b>小米手环</b></span>
-      <span>体积 <b>36 MB</b></span>
+      <span>适配 <b>小米 / vivo 手表</b></span>
+      <span>体积 <b>35.9 MB</b></span>
     </div>
 
     <div class="stage" data-parallax="-0.05">
@@ -565,7 +566,7 @@
   <!-- 数字条 -->
   <section class="wrap">
     <div class="stats">
-      <div class="stat reveal"><div class="n"><em data-count="8">8</em></div><div class="l">款小米 / 红米设备已适配</div></div>
+      <div class="stat reveal"><div class="n"><em data-count="8">8</em></div><div class="l">款小米 / 红米设备，另支持部分 vivo 手表</div></div>
       <div class="stat reveal"><div class="n"><em data-count="4">4</em></div><div class="l">个页面：探索 · 资源 · 设备 · 我的</div></div>
       <div class="stat reveal"><div class="n"><em data-count="24">24</em></div><div class="l">枚图标统一 24dp 对齐</div></div>
       <div class="stat reveal"><div class="n"><em data-count="500">500</em></div><div class="l">W 币注册即送</div></div>
@@ -637,7 +638,7 @@
       </article>
       <article class="fcard reveal">
         <div class="fico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.3"/><circle cx="3.5" cy="12" r="1.3"/><circle cx="3.5" cy="18" r="1.3"/></svg></div>
-        <h3>安装队列 <span class="pill">2.7.2 新增</span></h3>
+        <h3>安装队列 <span class="pill">2.7.12 新增</span></h3>
         <p>资源点安装就入队，一个接一个装，进度实时。离开页面照常进行，失败的能重试。</p>
       </article>
       <article class="fcard reveal">
@@ -647,7 +648,7 @@
       </article>
       <article class="fcard reveal">
         <div class="fico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="6.5"/><circle cx="9" cy="12.5" r="2.2"/><circle cx="15" cy="12.5" r="2.2"/></svg></div>
-        <h3>液态玻璃界面 <span class="pill">2.7.2 新增</span></h3>
+        <h3>液态玻璃界面 <span class="pill">2.7.12 新增</span></h3>
         <p>底部是一枚悬浮胶囊，背后内容实时模糊取样。不喜欢可以在设置里切回「经典界面」。</p>
       </article>
     </div>
@@ -658,7 +659,7 @@
     <div class="sec-head">
       <div class="kicker reveal">Devices</div>
       <h2 class="reveal" data-type>适配你手上的设备</h2>
-      <p class="reveal" data-type>只做小米系：手环 9 / 9 Pro / 10 / 10 Pro，手表 S4，以及红米手表 5 / 5 eSIM / 6。连接靠蓝牙直连，不挑手机。</p>
+      <p class="reveal" data-type>小米系：手环 9 / 9 Pro / 10 / 10 Pro，手表 S4，以及红米手表 5 / 5 eSIM / 6；另外适配了部分 vivo 手表机型。连接靠蓝牙直连，不挑手机。</p>
     </div>
     <div class="devices">
       <span class="dev reveal">小米手环 9</span>
@@ -669,6 +670,7 @@
       <span class="dev reveal">红米手表 5</span>
       <span class="dev reveal">红米手表 5 eSIM</span>
       <span class="dev reveal">红米手表 6</span>
+      <span class="dev reveal">vivo 手表（部分机型）</span>
     </div>
   </section>
 
@@ -682,14 +684,15 @@
 
     <div class="log">
       <div class="log-item reveal">
-        <div class="ver"><b>v2.7.2</b><span class="pill">最新</span><span>versionCode 28</span></div>
+        <div class="ver"><b>v2.7.12</b><span class="pill">强制更新</span><span>versionCode 38</span><span>2026-12-14 13:30</span></div>
+        <p class="log-note">【WristBBS 2.7.6 32更新】</p>
         <ul>
-          <li>整体界面用 Compose 重写了</li>
-          <li>UI 稍微改了亿点：底部导航变成一枚悬浮胶囊，还有液态模糊</li>
+          <li>整体界面用 Compose 重写了，UI 稍微改了亿点：底部导航变成一枚悬浮胶囊，还有液态模糊</li>
           <li>图标整套换新，24dp 统一对齐</li>
           <li>页面切换是推入 + 缩放进场，按下去会轻微下沉，列表逐项浮现</li>
           <li>设备页新增「安装队列」：资源点安装后自动排队，一个接一个装，实时进度，失败的能重试</li>
           <li>设置里保留「经典界面」，想换回原版排版随时切</li>
+          <li>修复了已知 bug</li>
         </ul>
       </div>
       <div class="log-item reveal">
@@ -707,7 +710,7 @@
   <section class="wrap sec" id="download">
     <div class="dl reveal">
       <h2 data-type>装上就是新的</h2>
-      <p data-type>覆盖安装即可，登录状态与本地设置都会保留。装完首次进入可在设置里切换「经典界面」。</p>
+      <p data-type>本次为强制更新，发布于 2026-12-14 13:30。覆盖安装即可，登录状态与本地设置都会保留。装完首次进入可在设置里切换「经典界面」。</p>
       <div class="cta">
         <a class="btn btn-primary" href="https://github.com/JioCNMoon/wristbbs-site/releases/download/v2.7.2/WristBBS-2.7.2-v28.apk" download>
           下载 APK
@@ -716,10 +719,11 @@
         <a class="btn btn-ghost" href="#changelog">先看看更新</a>
       </div>
       <div class="specs">
-        <div class="spec"><span>版本</span><b>2.7.2（28）</b></div>
-        <div class="spec"><span>体积</span><b>36 MB</b></div>
+        <div class="spec"><span>版本</span><b>2.7.12（38）</b></div>
+        <div class="spec"><span>体积</span><b>35.9 MB</b></div>
         <div class="spec"><span>系统</span><b>Android 7.0 及以上</b></div>
         <div class="spec"><span>包名</span><b class="mono">com.wristbbs.app</b></div>
+        <div class="spec"><span>发布</span><b>2026-12-14 13:30</b></div>
       </div>
     </div>
   </section>
